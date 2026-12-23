@@ -11,9 +11,14 @@ description: >-
 
 The retention graph is the only honest feedback YouTube gives you. Almost nobody exports it.
 
-```bash
-python3 retention.py retention.csv --duration 600
-python3 retention.py retention.csv --transcript transcript.srt
+On Windows in Codex Desktop, use the shared launcher for Python tool calls. It selects the
+installed interpreter directly. For a project-local install, use the launcher in the sibling
+`yt-script` folder. On macOS or Linux, run the named script with `python3`.
+
+```powershell
+$youtubePython = Join-Path $HOME '.agents\skills\yt-script\run-python.ps1'
+& $youtubePython retention.py retention.csv --duration 600
+& $youtubePython retention.py retention.csv --transcript transcript.srt
 ```
 
 Getting the file: Studio -> a video -> Analytics -> Engagement -> the audience-retention chart ->

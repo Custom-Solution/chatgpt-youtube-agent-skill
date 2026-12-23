@@ -22,13 +22,23 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 
 ## What to look at, in this order
 
+On Windows in Codex Desktop, use the shared launcher for Python tool calls. It selects the
+installed interpreter directly. For a project-local install, use the launcher in the sibling
+`yt-script` folder. On macOS or Linux, run the named script with `python3`.
+
+```powershell
+$youtubePython = Join-Path $HOME '.agents\skills\yt-script\run-python.ps1'
+& $youtubePython title.py titles.txt
+& $youtubePython hookscore.py hooks.txt
+```
+
 1. **The last ten titles, as a set.** Read them as a list, the way the channel page shows them. Do
-   they promise different things? Run them through `../yt-package/title.py`. A channel where every
+   they promise different things? Run them through the title command above. A channel where every
    title is the same shape has a format problem, not a title problem.
 2. **The thumbnails, at feed size.** Shrink them. What survives? If three of them are unreadable at
    that size, that is the fix and nothing else matters yet.
 3. **The first fifteen seconds of the three most recent.** Transcribe them and score with
-   `../yt-script/hookscore.py`. This is where most channels lose.
+   the hook-scoring command above. This is where most channels lose.
 4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
    month is worse than one a fortnight forever.
 5. **The retention shape**, if they can export it. `/yt-retention`.

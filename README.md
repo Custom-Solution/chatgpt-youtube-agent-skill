@@ -15,21 +15,25 @@ channel, not by how big the channel is.
 
 ## Install
 
-Paste this link into ChatGPT and say **install skill**:
+Use the [Custom-Solution fork](https://github.com/Custom-Solution/chatgpt-youtube-agent-skill)
+when installing or reinstalling the skills.
 
+To install on Windows, run these commands in PowerShell.
+
+```powershell
+git clone https://github.com/Custom-Solution/chatgpt-youtube-agent-skill.git
+$skillFolder = Join-Path $HOME '.agents\skills'
+New-Item -ItemType Directory -Path $skillFolder -Force | Out-Null
+Copy-Item -Path '.\chatgpt-youtube-agent-skill\skills\yt-*' -Destination $skillFolder -Recurse -Force
 ```
-https://github.com/Jakeschincariol/chatgpt-youtube-agent-skill
-```
 
-Or do it yourself:
+The Windows launcher uses Python 3.14 at
+`%USERPROFILE%\AppData\Local\Programs\Python\Python314\python.exe`. Install Python there before
+using the six Python helpers. Once installed, the skills call it directly.
 
-```bash
-git clone https://github.com/Jakeschincariol/chatgpt-youtube-agent-skill
-cp -r chatgpt-youtube-agent-skill/skills/yt-* ~/.codex/skills/
-```
-
-Restart the app and the skills are available. Project-local instead of global: copy the same
-folders into your repo's `.codex/skills/`.
+On macOS or Linux, copy the folders into `~/.agents/skills` and run the helpers with `python3`.
+For project-only use, copy all eleven folders into the project's `.agents/skills` directory.
+Restart Codex if the skills do not appear.
 
 ## The eleven
 

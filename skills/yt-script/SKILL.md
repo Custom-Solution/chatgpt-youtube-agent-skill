@@ -14,9 +14,14 @@ One idea into a script somebody finishes.
 
 Two tools live in this folder and both actually run. Use them. Do not eyeball the hook.
 
-```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
+On Windows in Codex Desktop, use the shared launcher for Python tool calls. It selects the
+installed interpreter directly. For a project-local install, use the launcher in the sibling
+`yt-script` folder. On macOS or Linux, run the named script with `python3`.
+
+```powershell
+$youtubePython = Join-Path $HOME '.agents\skills\yt-script\run-python.ps1'
+& $youtubePython hookscore.py hooks.txt              # rank your hook options
+& $youtubePython hookscore.py --hook "one line"      # score a single one
 ```
 
 ## Before you write

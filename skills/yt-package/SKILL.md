@@ -12,9 +12,14 @@ description: >-
 The title and the thumbnail are ONE unit. Writing them separately is why most packaging fails: the
 thumbnail repeats the title, and half the click surface says the same thing twice.
 
-```bash
-python3 title.py --title "..." --thumb "AI RAN IT"
-python3 title.py titles.txt            # one per line, ranked
+On Windows in Codex Desktop, use the shared launcher for Python tool calls. It selects the
+installed interpreter directly. For a project-local install, use the launcher in the sibling
+`yt-script` folder. On macOS or Linux, run the named script with `python3`.
+
+```powershell
+$youtubePython = Join-Path $HOME '.agents\skills\yt-script\run-python.ps1'
+& $youtubePython title.py --title "..." --thumb "AI RAN IT"
+& $youtubePython title.py titles.txt            # one per line, ranked
 ```
 
 ## Before you write

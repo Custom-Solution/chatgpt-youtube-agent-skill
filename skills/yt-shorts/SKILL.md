@@ -11,6 +11,15 @@ description: >-
 A Short cut out of a long video is not a clip of the best moment. It is a moment that **survives
 without the video around it**, which is a much smaller set.
 
+On Windows in Codex Desktop, use the shared launcher for Python tool calls. It selects the
+installed interpreter directly. For a project-local install, use the launcher in the sibling
+`yt-script` folder. On macOS or Linux, run the named script with `python3`.
+
+```powershell
+$youtubePython = Join-Path $HOME '.agents\skills\yt-script\run-python.ps1'
+& $youtubePython hookscore.py --hook "replacement opening line"
+```
+
 ## Picking
 
 Read the transcript and find spans of 20-55 seconds where all three are true:
@@ -25,7 +34,7 @@ reject one without reading the whole transcript.
 ## Writing each one
 
 - **A NEW first line.** The long video's line assumes context this viewer does not have. Write the
-  replacement and run it through `../yt-script/hookscore.py`.
+  replacement and score it using the shared launcher's `hookscore.py` command above.
 - **On-screen text for the first two seconds**, different words from the spoken line.
 - **A loop point**: what the last line sets up so the first line answers it.
 - Vertical framing note - what gets cropped out of a 16:9 frame and whether that matters.

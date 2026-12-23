@@ -11,9 +11,14 @@ description: >-
 
 An edit decision list from a timestamped transcript. It prints the cuts. You apply them.
 
-```bash
-python3 deadair.py transcript.srt              # srt, vtt or whisper json
-python3 deadair.py transcript.srt --floor 0.35 --json
+On Windows in Codex Desktop, use the shared launcher for Python tool calls. It selects the
+installed interpreter directly. For a project-local install, use the launcher in the sibling
+`yt-script` folder. On macOS or Linux, run the named script with `python3`.
+
+```powershell
+$youtubePython = Join-Path $HOME '.agents\skills\yt-script\run-python.ps1'
+& $youtubePython deadair.py transcript.srt              # srt, vtt or whisper json
+& $youtubePython deadair.py transcript.srt --floor 0.35 --json
 ```
 
 No transcript yet? Ask for one, or produce one first - `whisper`, `faster-whisper`, or the caption
